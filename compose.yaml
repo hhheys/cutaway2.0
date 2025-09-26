@@ -1,0 +1,21 @@
+version: '11'
+
+services:
+  postgresql-service:
+    image: 'bitnami/postgresql'
+    ports:
+      - "0.0.0.0:5435:5432"
+    container_name: "postgresql_portfolio"
+    volumes:
+      - 'C:/Users/Dmitriy/.docker/postgresql:/bitnami/postgresql'
+    environment:
+      - POSTGRESQL_USERNAME=postgres
+      - POSTGRESQL_PASSWORD=postgres
+      - POSTGRESQL_DATABASE=portfolio
+  redis-service:
+    image: redis:7.2-alpine
+    container_name: redis-portfolio
+    ports:
+      - "6379:6379"
+    volumes:
+      - 'C:/Users/Dmitriy/.docker/redis:/alpine/redis'
